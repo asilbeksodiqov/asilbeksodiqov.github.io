@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1428">
+  <title>Sodiqov</title>
+  <meta name="description" content="Sodiqov. Internet uchun jim, aniq va biroz g‘alati narsalar yasayman.">
+  <meta name="author" content="Sodiqov">
+  <link rel="canonical" href="https://040.uz/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://040.uz/">
+  <meta property="og:title" content="Sodiqov">
+  <meta property="og:description" content="Internet uchun jim, aniq va biroz g‘alati narsalar yasayman.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Piazzolla:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- =====================================================================
+  Cheksiz shaxmat taxtasi. Har bir <section class="part"> taxtaning bitta
+  joyi: chapda matn, "stage" da buyum va uning (o‘ziga o‘xshamagan) soyasi.
+
+  Matnni shu yerda o‘zgartirsangiz bo‘ldi: script.js sarlavhani bloklardan
+  teradi va hammasini oynaga sig‘diradi.
+====================================================================== -->
+<main class="page" id="page">
+  <canvas id="view" aria-hidden="true"></canvas>
+
+  <section class="part part--salom" id="salom" data-title="Sodiqov">
+    <div class="text">
+      <h1>Salom, men Sodiqov.</h1>
+      <p class="lead">Internet uchun jim, aniq va biroz g‘alati narsalar yasayman.</p>
+      <p>
+        Bu yerda narsalarga emas, soyalariga qarang.
+        <span class="for-mouse">Davomi uchun taxtani ushlab torting yoki g‘ildirakni aylantiring.</span>
+        <span class="for-touch">Davomi uchun taxtani barmoq bilan torting.</span>
+      </p>
+    </div>
+    <div class="stage" role="img" aria-label="Shaxmat piyodasi, soyasi esa farzinniki"></div>
+  </section>
+
+  <section class="part part--ishlar" id="ishlar" data-title="Ishlar, Sodiqov">
+    <div class="text">
+      <h2>Loyihalarimga o‘zim ham qiziqmayman.</h2>
+      <p class="lead">Sizga yo‘l bo‘lsin?</p>
+      <p>Bu moddaning predmeti yo‘q, faqat soyasi bor.</p>
+    </div>
+    <div class="stage" role="img" aria-label="Bo‘sh joy, lekin yerda qal’aning soyasi yotibdi"></div>
+  </section>
+
+  <section class="part part--haqida" id="haqida" data-title="Haqida, Sodiqov">
+    <div class="text">
+      <h2>Muallif sukut saqlaydi.</h2>
+      <div class="cols">
+        <div>
+          <p>
+            Har kim o‘zi haqida guvohlik bermaslikka haqli. Muallif bu huquqdan to‘liq foydalanadi.
+          </p>
+          <p>
+            Kod haqida esa gapirsa bo‘ladi. U ham hunarmandchilik: har bir belgining vazni bor,
+            natija oddiy ko‘rinsa, demak ish to‘g‘ri qilingan.
+          </p>
+        </div>
+        <!-- Qora qatorlar ostida hech narsa yo‘q: --n faqat uzunligi (bloklar soni) -->
+        <dl>
+          <div><dt>Kimligi</dt><dd><span class="bar" style="--n:11" role="img" aria-label="yashirilgan"></span></dd></div>
+          <div><dt>Mashg‘uloti</dt><dd><span class="bar" style="--n:16" role="img" aria-label="yashirilgan"></span></dd></div>
+          <div><dt>Manzili</dt><dd><span class="bar" style="--n:8" role="img" aria-label="yashirilgan"></span></dd></div>
+          <div><dt>Yoshi</dt><dd><span class="bar" style="--n:4" role="img" aria-label="yashirilgan"></span></dd></div>
+          <div><dt>Izoh</dt><dd>Izoh yo‘q</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="stage" role="img" aria-label="Bloklar uyumi, soyasi esa adolat tarozisi"></div>
+  </section>
+
+  <section class="part part--aloqa" id="aloqa" data-title="Aloqa, Sodiqov">
+    <div class="text">
+      <h2>Gaplashamizmi?</h2>
+      <p class="lead mail"><a href="mailto:info@sodiqov.uz">info@sodiqov.uz</a></p>
+      <p>Shu yergacha yurib kelgan bo‘lsangiz, demak gapimiz bor.</p>
+    </div>
+    <div class="stage" role="img" aria-label="Yolg‘iz shaxmat oti, soyasida esa ikki ot yuzma-yuz"></div>
+  </section>
+
+  <footer class="edge">
+    <span><b>Sodiqov</b> kodeksi, <span id="modda">1</span>-modda</span>
+    <time id="soat" aria-label="Toshkent vaqti">--:--:--</time>
+  </footer>
+</main>
+
+<script src="script.js" defer></script>
+</body>
+</html>

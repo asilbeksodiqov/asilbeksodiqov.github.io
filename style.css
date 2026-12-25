@@ -1,0 +1,101 @@
+/* =====================================================================
+   040.uz — soya
+   Taxta, bloklar va sarlavhani script.js chizadi. Bu yerda matn va joylashuv.
+   ===================================================================== */
+:root {
+  --void: #0f1428;
+  --ivory: #fff6e2;
+  --tun: #2a2052;
+  --text: Piazzolla, Georgia, serif;
+  --body: clamp(16px, min(1.36vw, 2.35vh), 26px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--void); -webkit-text-size-adjust: 100%; }
+body { font: 500 var(--body)/1.42 var(--text); color: var(--ivory); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+canvas { display: block; }
+
+.for-touch { display: none; }
+@media (hover: none) { .for-mouse { display: none; } .for-touch { display: inline; } }
+
+.part { color: var(--ivory); padding: 7vh 6vw; }
+.part--haqida { color: var(--tun); }
+html:not(.js) .part--haqida { background: #dfe5cd; }
+
+h1, h2 { --tall: 38; font: 400 64px/1 "Jersey 15", Impact, sans-serif; }
+.part--ishlar h2 { --tall: 45; }
+.part--haqida h2 { --tall: 30; }
+.part--aloqa h2 { --tall: 24; }
+.text { --fit: 1; font-size: calc(var(--fit) * 1em); }
+.text p { max-width: 33em; text-wrap: pretty; }
+.text p + p { margin-top: .7em; }
+h1 + *, h2 + * { margin-top: 1.1em; }
+.text .lead { font-size: 1.5em; line-height: 1.2; font-weight: 700; max-width: 21em; text-wrap: balance; }
+.text .mail { font-size: 2.5em; line-height: 1.1; }
+.cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.2em 2.6em; }
+dl > div { display: grid; grid-template-columns: 6.7em 1fr; }
+dl > div + div { margin-top: .35em; }
+dt { font-weight: 700; }
+/* yopilgan qator: sarlavha kabi bloklardan */
+.bar {
+  --b: .5em; display: inline-block; width: calc(var(--n) * var(--b)); max-width: 100%; height: calc(var(--b) * 2); vertical-align: -.12em;
+  background: repeating-linear-gradient(90deg, #0000 0 calc(var(--b) - 1px), #ffffff1f 0 var(--b)), repeating-linear-gradient(#0000 0 calc(var(--b) - 1px), #ffffff1f 0 var(--b)), var(--tun);
+}
+
+.text a { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .14em; }
+.text a:hover { text-decoration-thickness: .14em; }
+.text a:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
+
+.edge { display: flex; justify-content: space-between; padding: 16px 6vw; font-size: 16px; font-variant-numeric: tabular-nums; }
+.edge b { font-weight: 700; }
+
+/* =====================================================================
+   JS bilan: bitta oyna, skroll yo‘q
+   ===================================================================== */
+.js, .js body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.js .page {
+  position: fixed; inset: 0; height: 100dvh; overflow: hidden; touch-action: none; cursor: grab;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.js .page.is-held, .js .page.is-held a { cursor: grabbing; }
+.js #view { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.js .page.is-ready #view { opacity: 1; }
+/* chetlari qorong‘iroq: chiroq taxta o‘rtasiga tushadi */
+.js .page::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(120% 95% at 56% 44%, transparent 52%, rgb(12 10 40 / .42) 100%);
+}
+.js .part, .js .edge { z-index: 2; }
+
+.js .part {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 3vw; align-items: center;
+  padding: max(8.5vh, 48px) 5vw;
+}
+.js .part.is-here a { pointer-events: auto; }
+.js .stage { align-self: stretch; }
+/* sarlavha bloklardan terilgan, HTML nusxasi ko‘rinmas holda turadi */
+.js h1, .js h2 { font-size: 20px; color: transparent; overflow: hidden; }
+
+.js .edge { position: absolute; inset: 0 0 auto; padding: max(18px, env(safe-area-inset-top)) 5vw 0; pointer-events: none; transition: color .4s; line-height: 1.2; }
+.js .edge > * { background: var(--void); color: var(--ivory); padding: .3em .7em .35em; }
+
+@media (max-width: 760px) {
+  :root { --body: max(15px, min(4.35vw, 2.2vh)); }
+  h1, h2 { --tall: 27; }
+  .part--ishlar h2 { --tall: 25; }
+  .part--haqida h2 { --tall: 13; }
+  .part--aloqa h2 { --tall: 14; }
+  .js .part { grid-template: auto minmax(0, 1fr) / 1fr; gap: 1.5vh; padding: 62px 6vw 5vh; }
+  .js .text { align-self: start; }
+  .cols { grid-template-columns: 1fr; gap: .8em; }
+  .part--haqida .text { font-size: calc(var(--fit) * .94em); line-height: 1.32; }
+  .text .lead { font-size: 1.32em; }
+  .text .mail { font-size: 1.95em; }
+}
+@media (max-height: 460px) {
+  .js .part { padding-block: 40px 14px; }
+  .js .edge { font-size: 13px; padding-top: 12px; }
+  :root { --body: 13.5px; }
+}
